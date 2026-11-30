@@ -2,6 +2,11 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.0] - 2026-11-30
+
+### Added
+- When verification fails, reviewers can send work back for changes and record the reason. (WO-2311)
+
 ## [0.64.0] - 2026-11-25
 
 ### Added
