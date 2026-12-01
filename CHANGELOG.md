@@ -2,6 +2,18 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.1] - 2026-12-01
+
+### Fixed
+- Dispatch checks now recognise a runner profile name that includes its model class, and say clearly when a runner name has no recognisable class. (WO-3061)
+- When a dispatch check cannot find a file a work order lists, it now says how to mark a file the work will create. (WO-3001)
+- When a dispatch check cannot confirm the main branch is green, it now shows the reason (shortened if long) instead of a generic message about output size. (WO-3231)
+- After a reviewer sends work back, its fix round can be dispatched on top of its earlier work. (WO-3235)
+- A send-back record can only be written by the send-back itself. (WO-3237)
+- A send-back admits a fix round only for its own work order, even when two projects' names differ only by letter case. (WO-3242)
+- When a local check's first error line is too long to capture in full, the dispatch check now says so instead of showing part of it as if it were complete. (WO-3243)
+- A fix round after a send-back is admitted only when the ledger's history shows that send-back by the reviewer it names; a send-back record without that history no longer admits it. (WO-3241)
+
 ## [0.65.0] - 2026-11-30
 
 ### Added
