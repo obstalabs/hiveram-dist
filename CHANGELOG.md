@@ -2,6 +2,14 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.2] - 2026-12-02
+
+### Fixed
+- Work items in repositories hosted outside GitHub can be closed with the no-CI acknowledgement instead of failing on a GitHub lookup. (WO-2839)
+- A repository recorded on GitHub always needs green GitHub CI to close, however its host name is written. (WO-3259)
+- Work filed under an older project name now follows the CI rules of the project it belongs to when it is closed. (WO-3258)
+- Closing work through the MCP server now reaches the same CI decision as the command line for repositories hosted outside GitHub. (WO-3260)
+
 ## [0.65.1] - 2026-12-01
 
 ### Fixed
