@@ -2,6 +2,11 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.3] - 2026-12-03
+
+### Fixed
+- When code carries a link to its work order and the only change to that link is updating it to the work order's current revision, with its reason unchanged, the link now counts as carried across instead of removed. Before, the check asked for that update and then refused it. (WO-3200)
+
 ## [0.65.2] - 2026-12-02
 
 ### Fixed
