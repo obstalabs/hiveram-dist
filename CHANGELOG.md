@@ -2,6 +2,11 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.5] - 2026-12-10
+
+### Changed
+- This release changes only how hosted instances are deployed; nothing changes in the software you install or run. (WO-3376)
+
 ## [0.65.4] - 2026-12-10
 
 ### Fixed
