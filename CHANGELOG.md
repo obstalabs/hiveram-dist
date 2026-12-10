@@ -2,6 +2,13 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.65.4] - 2026-12-10
+
+### Fixed
+- A ledger’s background upkeep costs far less and runs once per deployment, however many replicas you run. (WO-3276)
+- A push that refers to no work item no longer contacts the server. (WO-3337)
+- When the commits of a push cannot be read, the check now reports that before it contacts the server. (WO-3337)
+
 ## [0.65.3] - 2026-12-03
 
 ### Fixed
