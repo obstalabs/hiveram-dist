@@ -2,6 +2,15 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.66.0] - 2026-12-14
+
+### Added
+- See where each work order's time went: working time and waiting time, from its recorded history, in the CLI, MCP and HTTP API, for one work order or a whole project. (WO-3193)
+- A work order read over the HTTP API can ask for the exact record stored at that project and ID with `?exact=true`, without following project aliases. (WO-3335)
+
+### Fixed
+- Deleting or merging work orders now always checks the removal policy and your claim on the exact record it changes. A request that addresses a record through a project alias, instead of the record's own project, is answered as if the record did not exist.
+
 ## [0.65.6] - 2026-12-13
 
 ### Fixed
