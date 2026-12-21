@@ -2,6 +2,17 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.67.0] - 2026-12-20
+
+### Changed
+- Connected agents can pick up an installed Workledger upgrade on their next request. Agents that support tool updates see the new tools without reconnecting. (WO-2112)
+- Responses to agents are now compact by default; ask for the full view when you need it. The bare HTTP API keeps full replies by default and accepts `?view=compact`. (WO-2545)
+
+### Added
+- Remote MCP clients can now get, list, and search work orders and read their notes using an API key scoped to the project. (WO-3429)
+- The server can now report how large its responses are, per tool, over a chosen time window. (WO-2544)
+- Operators can opt in to a read-only remote MCP surface that can read work orders but never change them. It stays off unless explicitly enabled. (WO-3427)
+
 ## [0.66.0] - 2026-12-14
 
 ### Added
