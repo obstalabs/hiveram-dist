@@ -53,16 +53,16 @@ When a VPN or firewall makes direct PostgreSQL connections unreliable, route tra
 
 ### HTTP API through a proxy (recommended)
 
-Set `ALL_PROXY` to route all HTTP API traffic through a local SOCKS5 proxy:
+Set `HTTPS_PROXY` to route HTTP API traffic through a local SOCKS5 proxy:
 
 ```bash
 export WORKLEDGER_URL=https://workledger.example.com
 export WORKLEDGER_API_KEY=wlk_...
-export ALL_PROXY=socks5://127.0.0.1:1080
+export HTTPS_PROXY=socks5://127.0.0.1:1080
 workledger list myproject
 ```
 
-This works because Hiveram's HTTPStore uses Go's default HTTP transport, which honors `ALL_PROXY`, `HTTPS_PROXY`, and `HTTP_PROXY` automatically. No code changes or special configuration required.
+This works because Hiveram's HTTPStore uses Go's default HTTP transport. It reads `HTTPS_PROXY` when `WORKLEDGER_URL` starts with `https://`, and `HTTP_PROXY` when it starts with `http://`. It does not read `ALL_PROXY`: with only that variable set, the client connects directly, without the proxy.
 
 Supported proxy schemes:
 
@@ -79,7 +79,7 @@ PostgreSQL DSN connections (`WORKLEDGER_DSN`) do not honor HTTP proxy environmen
 2. **Local TCP tunnel.** Forward a local port through the SOCKS proxy to the Postgres host:
 
    ```bash
-   # Forward local:15432 → neon-host:5432 through SOCKS5
+   # Forward local:15432 → neon-host:5432 through the SOCKS proxy (SOCKS4A)
    ssh -D 1080 -N jumpbox &
    socat TCP-LISTEN:15432,fork SOCKS4A:127.0.0.1:neon-host:5432,socksport=1080 &
    # Then point WORKLEDGER_DSN at localhost:15432 instead of the remote host
