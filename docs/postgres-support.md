@@ -57,7 +57,7 @@ Set `HTTPS_PROXY` to route HTTP API traffic through a local SOCKS5 proxy:
 
 ```bash
 export WORKLEDGER_URL=https://workledger.example.com
-export WORKLEDGER_API_KEY=wlk_...
+export WORKLEDGER_API_KEY=ol_sk_...
 export HTTPS_PROXY=socks5://127.0.0.1:1080
 workledger list myproject
 ```
