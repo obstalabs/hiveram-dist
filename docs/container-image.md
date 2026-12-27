@@ -13,5 +13,5 @@
 - Declared image volumes: none.
 - Supported customer-hosted production configuration: external PostgreSQL DSN, Hiveram license, and API-key configuration.
 - Health endpoint: `/healthz`.
-- Readiness endpoint: `/readyz`; an expired license returns HTTP `503`.
+- Readiness endpoint: `/readyz`; an expired paid license returns HTTP `503`. After an expired trial it returns `200`: reading and exporting go on, changes are refused.
 - Restricted Pod Security fields: non-root execution, read-only root filesystem, privilege escalation disabled, all Linux capabilities dropped, and `RuntimeDefault` seccomp.
