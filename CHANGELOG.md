@@ -2,6 +2,27 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.68.0] - 2026-12-27
+
+### Added
+
+- Remote read-only access for agents (MCP) can use its own PostgreSQL login. Hiveram checks that this login can only read before it enables the access. (WO-3517)
+
+- You can start a work order attempt, record its outcome, and see earlier attempts from the command line. Scripts can use the returned attempt ID to track each retry. (WO-3487)
+- Hiveram now accepts licenses under more than one signing key, so a change to a key that your version already knows no longer requires you to reinstall. `workledger status` and the health page list the names of the keys your installation accepts. (WO-3522)
+
+### Changed
+
+- If a license was signed with a key your version does not know yet, Hiveram now says so and suggests an update. Versions released before this one do not know newer signing keys and still answer "invalid license key"; update them first. (WO-3522)
+
+### Fixed
+
+- After your trial expires, you can still read and export your work. If you try to make a change, Workledger says that the license has expired and how to activate a new one. (WO-2687)
+- After you activate a key, a server started with `--http` alone accepts changes again within seconds, without a restart. Restart it once if it was started with `--mcp` under an expired trial, or if the trial ended just while the server was starting; until then you can still read and export. (WO-2687)
+- With a local SQLite database, an update whose history cannot be written is now undone completely. Before, the change was kept and its history was missing. (WO-3485)
+- When your license does not allow changes, `verify-pending` and `reconcile --close-phantoms` now stop before they run your verification command. (WO-2687)
+- Closing work from an agent session no longer fails with an unknown CI status because GitHub CLI 2.108 printed a hint beside its answer. If CI status is unknown, the reason now tells a failed read from an answer that could not be parsed. (WO-3656)
+
 ## [0.67.0] - 2026-12-20
 
 ### Changed
