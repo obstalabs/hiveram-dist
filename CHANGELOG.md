@@ -2,6 +2,18 @@
 
 Customer-facing release notes for Hiveram. Downloads for each version are on the [releases page](https://github.com/obstalabs/hiveram-dist/releases).
 
+## [0.68.1] - 2026-12-30
+
+### Changed
+
+- Include a nonempty `license-verify-keys` file in every hosted deployment bundle, including bundles kept for rollback. Activation and deployment now stop before making changes if the file is missing or empty.
+
+### Fixed
+
+- Deploying an update to an existing Fly app now preserves each machine’s CPU and memory settings unless you request a resize.
+- The hosted server can now read its configuration even when the checkout used restrictive file permissions. Deployments of the main hosted service also check that the receiver for build notifications responds as expected.
+- Deployment stops if Git is set to hide changes to tracked files. The error names the files and shows how to clear the setting.
+
 ## [0.68.0] - 2026-12-27
 
 ### Added
